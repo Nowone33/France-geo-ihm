@@ -10,5 +10,9 @@ export default interface ZoneGeographique {
         type: string;
         coordinates: any;
     };
+    centre?: {
+        type: string;
+        coordinates: [number, number];
+    };
 }
 
