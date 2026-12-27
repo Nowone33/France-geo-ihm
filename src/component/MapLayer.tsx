@@ -3,12 +3,13 @@ import { getColor } from "../utils/geoUtils";
 import type { ZoneGeographique } from "../types";
 import L from 'leaflet';
 import { useEffect } from "react";
+import type { GeoLevel, ChildGeoLevel } from "../types/geo";
 
 
 interface MapLayerProps {
     data: ZoneGeographique[];
-    level: string;
-    onZoneClick: (code: string, type: string, name: string) => void;
+    level: GeoLevel;
+    onZoneClick: (code: string, name: string, nextType: ChildGeoLevel) => void;
     onSelectCommune: (zone: ZoneGeographique) => void;
 }
 
@@ -68,13 +69,9 @@ const MapLayer = ({ data, level, onZoneClick, onSelectCommune }: MapLayerProps) 
                         if (type === 'COMMUNE') {
                             onSelectCommune(feature.properties);
                         } else {
-                            let nextType: 'DEPARTEMENT' | 'COMMUNE' | null = null;
-                            if (type === 'REGION') {
-                                nextType = 'DEPARTEMENT';
-                            }
-                            if (type === 'DEPARTEMENT') {
-                                nextType = 'COMMUNE'
-                            }
+                            let nextType: ChildGeoLevel | null = null;
+                            if (type === 'REGION') nextType = 'DEPARTEMENT';
+                            if (type === 'DEPARTEMENT') nextType = 'COMMUNE';
                             if (nextType) {
                                 onZoneClick(code, nom, nextType);
                             }
